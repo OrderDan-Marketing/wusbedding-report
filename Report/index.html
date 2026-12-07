@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<title>我們是幸福床店｜廣告數據現況與待解決問題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F1;--bg2:#F3ECE4;--panel:#FFFDFB;--line:#E6DAD2;--deep:#2A1B1D;--ink:#2A1B1D;--sub:#5E4F50;--red:#B5262D;--redon:#E8575E;--pink:#F5C6C9;--mute:#A8968F;--cream:#FAF6F1;--hf:"Chiron Sung HK","Noto Sans TC",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",sans-serif;font-size:20px;line-height:1.6;font-weight:400}
+h1,h2,h3{font-family:var(--hf);font-weight:700;margin:0}
+h1{font-size:clamp(44px,7vw,104px);line-height:1.15}
+h2{font-size:clamp(30px,3.6vw,52px);line-height:1.25}
+h3{font-size:26px;line-height:1.3}
+p{margin:0}
+dl,dd,ol,ul{margin:0}
+.slide{position:relative;scroll-snap-align:start;background:var(--bg);color:var(--ink)}
+.slide.alt{background:var(--bg2)}
+.slide.dark{background:var(--deep);color:var(--cream)}
+.slide.hot{background:#2A1B1D;color:#FAF6F1}
+.slide.t1{background:#FBF8F4}
+.slide.t2{background:#F1E6D8}
+.slide.t0{background:#E8D5C4}
+.in{position:relative;width:100%;max-width:1400px;min-height:100vh;margin:0 auto;padding:64px 48px 96px;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.in.sb{justify-content:space-between}
+.hd{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:18px;font-weight:700;letter-spacing:.18em;color:var(--red)}
+.dark .eyebrow{color:var(--redon)}
+.hot .eyebrow{color:var(--redon)}
+.dark h1,.dark h2,.hot h2{color:#FAF6F1}
+.ft{position:absolute;left:48px;right:48px;bottom:28px;display:flex;justify-content:space-between;gap:24px;font-size:16px;color:var(--mute)}
+.hot .ft{color:var(--mute)}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;min-width:0}
+.cards{display:grid;gap:24px}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards.rows{grid-template-columns:minmax(0,1fr);gap:16px}
+.card dt{font-size:18px;font-weight:700;letter-spacing:.12em;color:var(--red);margin-bottom:10px}
+.card dd{display:flex;flex-direction:column;gap:12px}
+.card dd p{color:var(--sub)}
+.card.num dt{font-size:40px;line-height:1;letter-spacing:0;font-family:var(--hf)}
+.card.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding:22px 28px}
+.card.row dt{font-size:40px;line-height:1;letter-spacing:0;white-space:nowrap;margin:0;font-family:var(--hf)}
+.card.row dd{flex:1 1 180px;display:block;color:var(--sub)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.panel ul,.panel ol{padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.panel p{color:var(--sub)}
+.panel li{color:var(--ink)}
+.band{background:var(--bg2);color:var(--ink);border-radius:16px;padding:24px 32px}
+.alt .band{background:var(--panel);border:1px solid var(--line)}
+.band p{color:var(--ink)}
+.note{background:var(--bg2);border-radius:16px;padding:24px 32px}
+.alt .note{background:var(--bg)}
+.sub{color:var(--sub)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:8px;padding:10px 16px;background:rgba(255,253,251,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.tabs .tab{appearance:none;border:0;background:none;font:inherit;font-size:18px;font-weight:700;color:var(--sub);padding:12px 18px;min-height:48px;border-radius:12px;cursor:pointer;letter-spacing:.04em;white-space:nowrap}
+.tabs .tab.on{color:var(--red);background:var(--bg2);box-shadow:inset 0 -3px 0 var(--red)}
+.tabs .tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main[hidden]{display:none}
+html{scroll-padding-top:80px}
+body{overflow-anchor:none}
+/* Google 分頁專用 */
+#tab-google h1{font-size:clamp(34px,4.4vw,60px);line-height:1.2}
+#tab-google h2{font-size:clamp(26px,2.5vw,36px);line-height:1.3}
+#tab-google .cvsub{font-size:clamp(20px,1.8vw,26px);line-height:1.5}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.note a,.panel a,.band a,.facts a{color:var(--red)}
+.panel h3.tt{font-size:22px}
+.note a:hover,.panel a:hover{color:#9E1F25}
+@media (max-width:767px){.tabs{padding:8px 12px;gap:4px}.tabs .tab{font-size:16px;padding:10px 12px}#tab-google h2{font-size:26px}.stats.s3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.stats.s3{grid-template-columns:minmax(0,1fr)}}
+.xlink a{display:inline-block;background:var(--red);color:#FFFDFB;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px}.xlink a:hover{background:#9E1F25}
+/* diagnosis */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;min-width:0}
+.stat dt{font-family:var(--hf);font-size:clamp(44px,5vw,80px);font-weight:700;line-height:1;overflow-wrap:anywhere;color:var(--red)}
+.stat dd{margin-top:12px;color:var(--sub);font-size:20px;line-height:1.4}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;font-size:22px}
+/* status */
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:start}
+.facts{list-style:none;padding:0;display:flex;flex-direction:column;gap:18px}
+.facts li{display:flex;gap:14px;align-items:flex-start}
+.facts b{color:var(--red);font-weight:700;font-family:var(--hf);font-size:22px;white-space:nowrap}
+.facts p{min-width:0}
+.facts p b{white-space:normal;font-family:inherit;font-size:inherit}
+.facts.probs{gap:32px}
+.facts.probs li{gap:18px}
+.facts.probs .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.facts.probs figcaption{font-size:16px;line-height:1.5}
+@media (max-width:767px){.facts.probs li{flex-direction:column;gap:8px}.facts.probs .col{width:100%}.facts.probs figcaption{font-size:17px}}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:16px;color:var(--sub)}
+/* creative / threads / geo */
+.split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.split3{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+.split4{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+.geo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.pos{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pos .eyebrow{color:var(--red)}
+.pos h3{color:var(--ink)}
+.pos p:last-child{color:var(--sub)}
+.chain{display:flex;align-items:center;gap:10px}
+.stop{flex:1 1 0;min-width:0;background:var(--bg2);border-radius:12px;padding:16px 8px;text-align:center;font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.stop.end{background:#EADFD6;color:var(--ink);border:2px solid var(--red)}
+.ar{flex:none;color:var(--red);font-weight:700;font-size:22px}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+/* tables */
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:20px;line-height:1.5;border:1px solid var(--line);background:var(--panel)}
+th{background:#EADFD6;color:var(--ink);text-align:left;padding:16px 20px;font-weight:700}
+td{padding:16px 20px;vertical-align:top;border-top:1px solid var(--line);overflow-wrap:anywhere}
+tbody tr:nth-child(even){background:var(--bg2)}
+.alt tbody tr:nth-child(even){background:var(--bg)}
+td.k{font-weight:700}
+td.em{color:var(--red);font-weight:700}
+/* next */
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:22px;max-width:1400px}
+.steps li{display:flex;gap:26px;align-items:flex-start}
+.steps b{font-family:var(--hf);font-size:44px;line-height:1;color:var(--red);font-weight:700;white-space:nowrap}
+.steps span{font-size:clamp(22px,2.4vw,34px);line-height:1.45}
+.endrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.endrow .big{font-size:32px;font-weight:700}
+.endrow .small{font-size:22px;color:var(--mute)}
+.cvbottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.cvbottom .l{font-size:22px;color:var(--mute)}
+.cvbottom .n{font-size:32px;font-weight:700}
+.cvsub{font-size:clamp(22px,2.6vw,38px);line-height:1.4;color:var(--sub);font-weight:500}
+.cvhr{width:120px;border:0;border-top:6px solid #B5262D;margin:16px 0 0}
+.cvtop{display:flex;flex-direction:column;gap:16px}
+.cvmid{display:flex;flex-direction:column;gap:28px}
+.pfoot{padding:48px 24px;text-align:center;color:var(--sub);font-size:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+@media (min-width:1024px){
+html{scroll-snap-type:y proximity}
+}
+@media (min-width:1024px) and (max-width:1279px){
+.split3{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:768px) and (max-width:1023px){
+.in{min-height:0;padding:30px}
+.slide{padding:12px 0}
+.ft{position:static;margin-top:8px}
+.card,.panel{background:var(--bg2);border:0;border-radius:12px}
+.alt .card,.alt .panel{background:var(--bg)}
+.cards.c3,.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3 .card:last-child{grid-column:1/-1}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split,.split2,.split3{grid-template-columns:minmax(0,1fr)}
+.split4,.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1fr);gap:16px}
+table{font-size:18px}
+th,td{padding:12px 14px}
+.chain{gap:6px}
+.stop{font-size:17px;padding:14px 6px}
+}
+@media (max-width:767px){
+body{font-size:18px}
+.in{min-height:0;padding:20px;gap:24px}
+.slide{padding:12px 0}
+h2{font-size:30px}
+h3{font-size:22px}
+.eyebrow{font-size:18px}
+.ft{position:static;margin-top:4px;font-size:18px;flex-direction:column;gap:4px}
+.card,.panel{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0}
+.cards{gap:20px}
+.cards.c3,.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3 .card:last-child{grid-column:1/-1}
+.cards.rows{grid-template-columns:minmax(0,1fr)}
+.card dt{font-size:18px}
+.card.num dt,.card.row dt{font-size:32px}
+.card.row{padding:14px 0 0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stat{padding:20px}
+.stat dt{font-size:40px}
+.stat dd{font-size:18px}
+.two{grid-template-columns:minmax(0,1fr);gap:16px;font-size:18px}
+.split,.split2,.split3,.split4,.pair,.geo2{grid-template-columns:minmax(0,1fr);gap:24px}
+.band,.note{padding:20px}
+.pos{padding:20px}
+figcaption{font-size:18px}
+.chain{flex-direction:column;align-items:stretch;gap:6px}
+.stop{flex:none;font-size:18px;padding:14px 10px}
+.ar{font-size:0;text-align:center;line-height:1}
+.ar::after{content:"↓";font-size:26px}
+table,tbody,tr,td{display:block;width:100%}
+table{border:0;background:none;font-size:18px}
+colgroup{display:none}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+tbody tr,tbody tr:nth-child(even),.alt tbody tr:nth-child(even){background:none;border-top:1px solid var(--line);padding:12px 0;margin-bottom:6px}
+td{padding:6px 0;border:0}
+td::before{content:attr(data-label);display:block;font-size:18px;font-weight:700;color:var(--red)}
+.steps li{gap:16px}
+.steps b{font-size:32px}
+.steps span{font-size:20px}
+.endrow,.cvbottom{flex-direction:column;align-items:flex-start;gap:16px}
+.endrow .big,.cvbottom .n{font-size:26px}
+.endrow .small,.cvbottom .l{font-size:18px}
+.cvsub{font-size:22px}
+.pfoot{font-size:18px;padding:32px 20px}
+}
+@media (max-width:480px){
+.cards.c3,.cards.c4,.stats{grid-template-columns:minmax(0,1fr)}
+}
+/* 現況分頁 */
+#cover h1{font-size:clamp(34px,4.4vw,60px);line-height:1.2}
+#cover .cvsub{font-size:clamp(20px,1.8vw,26px);line-height:1.5}
+#tab-proposal h2{font-size:clamp(26px,2.5vw,36px);line-height:1.3}
+.in.cp{min-height:0;padding:40px 48px;justify-content:flex-start}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:100%;min-width:0}
+.tw.nar{max-width:760px}
+.tw table{width:100%;table-layout:auto;border:0;font-size:17px;line-height:1.4;background:none}
+.tw th,.tw td{padding:10px 14px;white-space:nowrap;text-align:right}
+.tw th:first-child,.tw td:first-child,.tw th.tx,.tw td.tx{text-align:left}
+.tw td.nm{white-space:normal;min-width:260px;text-align:left}
+.tw th.nm{min-width:260px}
+.tblt{font-size:22px;font-family:var(--hf);font-weight:700}
+.note-s{font-size:16px;color:var(--mute)}
+@media (max-width:767px){
+.in.cp{padding:20px}
+.tw table{display:table;width:100%;font-size:16px}
+.tw thead{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.tw thead tr{display:table-row;width:auto}
+.tw colgroup{display:table-column-group}
+.tw tbody{display:table-row-group;width:auto}
+.tw table tbody tr{display:table-row;width:auto;padding:0;margin:0;border-top:0}
+.tw table tbody tr:nth-child(even){background:var(--bg2)}
+.alt .tw table tbody tr:nth-child(even){background:var(--bg)}
+.tw table tbody tr:nth-child(odd){background:none}
+.tw td{display:table-cell;width:auto;padding:10px 12px;border-top:1px solid var(--line)}
+.tw td::before{content:none;display:none}
+}
+</style>
+</head>
+<body>
+<nav class="tabs" role="tablist" aria-label="分頁">
+<button class="tab on" role="tab" aria-selected="true" data-tab="proposal" id="tabbtn-proposal">廣告數據現況</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="google" id="tabbtn-google">待解決問題</button>
+</nav>
+<main id="tab-proposal" role="tabpanel">
+
+<section class="slide t0" id="cover">
+<div class="in sb">
+<div class="cvtop">
+<p class="eyebrow">廣告數據現況</p>
+<hr class="cvhr">
+</div>
+<div class="cvmid">
+<h1>我們是幸福床店｜廣告數據現況與待解決問題</h1>
+<p class="cvsub">更新日 2026/12/07。資料來源：Google Ads 中區、北區南區帳號 2026/11/30–2026/12/06（對照 2026/11/23–2026/11/29）；Meta 廣告帳號同兩週，含 2026/12/01 起的流量活動（帳號時區為洛杉磯）；GA4 資源「我們是幸福床店_TW - GA4」同兩週。</p>
+</div>
+<div class="cvbottom">
+<div><p class="l">製作</p><p class="n">Orderdan 簡單營銷</p></div>
+<p class="l">2026 年 12 月 7 日</p>
+</div>
+</div>
+</section>
+
+<section class="slide t1" id="status-google">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">Google 廣告 中區帳號｜2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29</p>
+<h2>中區帳號本週花費 6,215.46 元，點擊 685 次，平均單次點擊 9.07 元</h2>
+</div>
+<p class="tblt">帳戶與類型總計</p>
+<div class="tw"><table>
+<thead><tr><th>類型</th><th>曝光</th><th>曝光（前週）</th><th>點擊</th><th>點擊（前週）</th><th>費用</th><th>費用（前週）</th><th>平均單次點擊出價</th><th>平均單次點擊出價（前週）</th><th>轉換</th><th>轉換（前週）</th><th>轉換價值</th><th>轉換價值（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">帳戶總計</td><td>19,868</td><td>5,922</td><td>685</td><td>293</td><td>6,215.46</td><td>5,535.64</td><td>9.07</td><td>18.89</td><td>1,850.27</td><td>1,034.41</td><td>10,252.09</td><td>8,310.9</td></tr>
+<tr><td class="k">搜尋</td><td>2,798</td><td>1,832</td><td>243</td><td>192</td><td>2,595.5</td><td>2,611.12</td><td>10.68</td><td>13.6</td><td>851.3</td><td>997.41</td><td>4,040.91</td><td>4,894.9</td></tr>
+<tr><td class="k">最高成效</td><td>17,070</td><td>4,090</td><td>442</td><td>101</td><td>3,619.95</td><td>2,924.52</td><td>8.19</td><td>28.96</td><td>998.97</td><td>37</td><td>6,211.18</td><td>3,416</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">各廣告活動</p>
+<div class="tw"><table>
+<thead><tr><th class="nm">廣告活動</th><th class="tx">廣告活動類型</th><th class="tx">出價策略類型</th><th class="tx">預算</th><th>曝光</th><th>曝光（前週）</th><th>點擊</th><th>點擊（前週）</th><th>費用</th><th>費用（前週）</th><th>平均單次點擊出價</th><th>平均單次點擊出價（前週）</th><th>轉換</th><th>轉換（前週）</th><th>轉換價值</th><th>轉換價值（前週）</th><th>單次轉換費用</th><th>單次轉換費用（前週）</th></tr></thead>
+<tbody>
+<tr><td class="nm k">中區親臨門市(202607修改成只有中彰)-Performance Max-3-202604</td><td class="tx">最高成效</td><td class="tx">目標單次轉換出價</td><td class="tx">每日 250</td><td>13,722</td><td>2,313</td><td>320</td><td>56</td><td>2,317.36</td><td>1,625.24</td><td>7.24</td><td>29.02</td><td>639</td><td>21</td><td>3,977</td><td>1,816</td><td>3.63</td><td>77.39</td></tr>
+<tr><td class="nm k">新竹親臨門市-Performance Max-3-202607</td><td class="tx">最高成效</td><td class="tx">盡量提高轉換價值</td><td class="tx">每日 200</td><td>3,348</td><td>1,777</td><td>122</td><td>45</td><td>1,302.59</td><td>1,299.28</td><td>10.68</td><td>28.87</td><td>359.97</td><td>16</td><td>2,234.18</td><td>1,600</td><td>3.62</td><td>81.21</td></tr>
+<tr><td class="nm k">大里關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,100</td><td>280</td><td>0</td><td>18</td><td>0</td><td>301.38</td><td>0</td><td>16.74</td><td></td><td>42</td><td>0</td><td>159</td><td>0</td><td>7.18</td><td></td></tr>
+<tr><td class="nm k">鹿港關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量爭取轉換</td><td class="tx">總預算 2,100</td><td>241</td><td>0</td><td>29</td><td>0</td><td>254.51</td><td>0</td><td>8.78</td><td></td><td>53.31</td><td>0</td><td>316.07</td><td>0</td><td>4.77</td><td></td></tr>
+<tr><td class="nm k">光復關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量爭取轉換</td><td class="tx">總預算 2,100</td><td>225</td><td>0</td><td>24</td><td>0</td><td>245.6</td><td>0</td><td>10.23</td><td></td><td>119.88</td><td>0</td><td>413.2</td><td>0</td><td>2.05</td><td></td></tr>
+<tr><td class="nm k">北屯關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量爭取轉換</td><td class="tx">總預算 2,100</td><td>286</td><td>0</td><td>20</td><td>0</td><td>225.59</td><td>0</td><td>11.28</td><td></td><td>35.93</td><td>0</td><td>116.93</td><td>0</td><td>6.28</td><td></td></tr>
+<tr><td class="nm k">竹北關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量爭取轉換</td><td class="tx">總預算 2,100</td><td>389</td><td>0</td><td>31</td><td>0</td><td>214.76</td><td>0</td><td>6.93</td><td></td><td>50</td><td>0</td><td>374</td><td>0</td><td>4.3</td><td></td></tr>
+<tr><td class="nm k">未列在報表的搜尋活動（搜尋總計減去上列搜尋活動）</td><td class="tx">搜尋</td><td class="tx"></td><td class="tx"></td><td>1,377</td><td>1,832</td><td>121</td><td>192</td><td>1,353.66</td><td>2,611.12</td><td>11.19</td><td>13.6</td><td>550.18</td><td>997.41</td><td>2,661.71</td><td>4,894.9</td><td>2.46</td><td>2.62</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>2 支最高成效活動本週點擊 442 次（前週 101 次），費用 3,619.95 元（前週 2,924.52 元），平均單次點擊 8.19 元（前週 28.96 元）。</p></li>
+<li><b>02</b><p>「中區親臨門市(202607修改成只有中彰)-Performance Max-3-202604」點擊 320 次（前週 56 次），費用 2,317.36 元（前週 1,625.24 元）。</p></li>
+<li><b>03</b><p>搜尋活動本週點擊 243 次（前週 192 次），費用 2,595.5 元（前週 2,611.12 元）。本週報表列出 5 支名稱帶「_202612」的搜尋活動，前週都是 0，合計點擊 122 次、費用 1,241.84 元；其餘 121 次點擊、1,353.66 元來自未列在報表的搜尋活動。</p></li>
+<li><b>04</b><p>轉換：帳戶本週 1,850.27 次（前週 1,034.41 次），轉換價值 10,252.09 元（前週 8,310.9 元）。最高成效活動的轉換由 37 次變為 998.97 次，單次轉換費用由 79.04 元變為 3.62 元。</p></li>
+<li><b>05</b><p>每次轉換價值（轉換價值 ÷ 轉換）：帳戶本週 5.54 元，前週 8.03 元。</p></li>
+<li><b>06</b><p>報表上的狀態：4 支活動的狀態顯示「出價策略學習中」；「中區親臨門市(202607修改成只有中彰)-Performance Max-3-202604」顯示「受到預算限制」。</p></li>
+</ol>
+<p class="note-s">數字取自 Google Ads 廣告活動報表（「2026年11月30日 - 2026年12月6日」與「2026年11月23日 - 2026年11月29日」）。「未列在報表的搜尋活動」一列是搜尋總計減去上列搜尋活動的差額，不是報表原有的列。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Google Ads 中區帳號 2026/11/30–2026/12/06</p><p>01</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="status-google-north">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">Google 廣告 北區南區帳號｜2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29</p>
+<h2>北區南區帳號本週花費 14,085.05 元，點擊 2,971 次，平均單次點擊 4.74 元</h2>
+</div>
+<p class="tblt">帳戶與類型總計</p>
+<div class="tw"><table>
+<thead><tr><th>類型</th><th>曝光</th><th>曝光（前週）</th><th>點擊</th><th>點擊（前週）</th><th>費用</th><th>費用（前週）</th><th>平均單次點擊出價</th><th>平均單次點擊出價（前週）</th><th>轉換</th><th>轉換（前週）</th><th>轉換價值</th><th>轉換價值（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">帳戶總計</td><td>105,902</td><td>98,377</td><td>2,971</td><td>798</td><td>14,085.05</td><td>13,518.72</td><td>4.74</td><td>16.94</td><td>6,805.91</td><td>293.53</td><td>41,131.22</td><td>17,836.78</td></tr>
+<tr><td class="k">搜尋</td><td>5,373</td><td>4,444</td><td>332</td><td>288</td><td>7,706.61</td><td>6,009.42</td><td>23.21</td><td>20.87</td><td>953.14</td><td>171.85</td><td>6,465.82</td><td>6,817.03</td></tr>
+<tr><td class="k">最高成效</td><td>100,529</td><td>93,933</td><td>2,639</td><td>510</td><td>6,378.44</td><td>7,509.3</td><td>2.42</td><td>14.72</td><td>5,852.77</td><td>121.68</td><td>34,665.4</td><td>11,019.74</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">各廣告活動</p>
+<div class="tw"><table>
+<thead><tr><th class="nm">廣告活動</th><th class="tx">廣告活動類型</th><th class="tx">出價策略類型</th><th class="tx">預算</th><th>曝光</th><th>曝光（前週）</th><th>點擊</th><th>點擊（前週）</th><th>費用</th><th>費用（前週）</th><th>平均單次點擊出價</th><th>平均單次點擊出價（前週）</th><th>轉換</th><th>轉換（前週）</th><th>轉換價值</th><th>轉換價值（前週）</th><th>單次轉換費用</th><th>單次轉換費用（前週）</th></tr></thead>
+<tbody>
+<tr><td class="nm k">台北桃園-最高成效-202605</td><td class="tx">最高成效</td><td class="tx">盡量爭取轉換</td><td class="tx">每日 270</td><td>25,958</td><td>10,483</td><td>1,007</td><td>93</td><td>1,833.86</td><td>2,593.83</td><td>1.82</td><td>27.89</td><td>2,324.36</td><td>21.68</td><td>13,451.86</td><td>1,312.74</td><td>0.79</td><td>119.66</td></tr>
+<tr><td class="nm k">雲林嘉義-最佳成效-親臨門市</td><td class="tx">最高成效</td><td class="tx">盡量爭取轉換</td><td class="tx">每日 230</td><td>25,842</td><td>31,455</td><td>473</td><td>147</td><td>1,610.64</td><td>1,588.89</td><td>3.41</td><td>10.81</td><td>1,136.59</td><td>40</td><td>6,477.19</td><td>3,905</td><td>1.42</td><td>39.72</td></tr>
+<tr><td class="nm k">台南-最佳成效-親臨門市</td><td class="tx">最高成效</td><td class="tx">盡量爭取轉換</td><td class="tx">每日 230</td><td>28,521</td><td>38,512</td><td>483</td><td>171</td><td>1,530.06</td><td>1,616.64</td><td>3.17</td><td>9.45</td><td>1,077.36</td><td>36.69</td><td>6,626.09</td><td>3,570.05</td><td>1.42</td><td>44.06</td></tr>
+<tr><td class="nm k">高雄-最高成效-親臨門市</td><td class="tx">最高成效</td><td class="tx">盡量爭取轉換</td><td class="tx">每日 230</td><td>20,208</td><td>13,483</td><td>676</td><td>99</td><td>1,403.88</td><td>1,709.94</td><td>2.08</td><td>17.27</td><td>1,314.46</td><td>23.31</td><td>8,110.26</td><td>2,231.95</td><td>1.07</td><td>73.36</td></tr>
+<tr><td class="nm k">虎尾關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量爭取轉換</td><td class="tx">總預算 2,800</td><td>276</td><td>0</td><td>16</td><td>0</td><td>515.48</td><td>0</td><td>32.22</td><td></td><td>78</td><td>0</td><td>276</td><td>0</td><td>6.61</td><td></td></tr>
+<tr><td class="nm k">裕農關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>271</td><td>0</td><td>14</td><td>0</td><td>375.24</td><td>0</td><td>26.8</td><td></td><td>37</td><td>0</td><td>172</td><td>0</td><td>10.14</td><td></td></tr>
+<tr><td class="nm k">蘆洲關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>291</td><td>0</td><td>15</td><td>0</td><td>351.58</td><td>0</td><td>23.44</td><td></td><td>46.43</td><td>0</td><td>176.43</td><td>0</td><td>7.57</td><td></td></tr>
+<tr><td class="nm k">健康關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>185</td><td>0</td><td>22</td><td>0</td><td>342.12</td><td>0</td><td>15.55</td><td></td><td>84.9</td><td>0</td><td>230.24</td><td>0</td><td>4.03</td><td></td></tr>
+<tr><td class="nm k">桃園關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>493</td><td>0</td><td>14</td><td>0</td><td>319.46</td><td>0</td><td>22.82</td><td></td><td>41</td><td>0</td><td>176</td><td>0</td><td>7.79</td><td></td></tr>
+<tr><td class="nm k">土城關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>316</td><td>0</td><td>16</td><td>0</td><td>316.78</td><td>0</td><td>19.8</td><td></td><td>68</td><td>0</td><td>340</td><td>0</td><td>4.66</td><td></td></tr>
+<tr><td class="nm k">嘉義關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>251</td><td>0</td><td>15</td><td>0</td><td>309.91</td><td>0</td><td>20.66</td><td></td><td>101.79</td><td>0</td><td>627.8</td><td>0</td><td>3.04</td><td></td></tr>
+<tr><td class="nm k">鳥松關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>302</td><td>0</td><td>21</td><td>0</td><td>309.64</td><td>0</td><td>14.74</td><td></td><td>61</td><td>0</td><td>223</td><td>0</td><td>5.08</td><td></td></tr>
+<tr><td class="nm k">博愛關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>275</td><td>0</td><td>24</td><td>0</td><td>296.08</td><td>0</td><td>12.34</td><td></td><td>67.72</td><td>0</td><td>460.49</td><td>0</td><td>4.37</td><td></td></tr>
+<tr><td class="nm k">海佃關鍵字_202612</td><td class="tx">搜尋</td><td class="tx">盡量提高轉換價值</td><td class="tx">總預算 2,800</td><td>244</td><td>0</td><td>18</td><td>0</td><td>295.91</td><td>0</td><td>16.44</td><td></td><td>153.33</td><td>0</td><td>499.21</td><td>0</td><td>1.93</td><td></td></tr>
+<tr><td class="nm k">未列在報表的搜尋活動（搜尋總計減去上列搜尋活動）</td><td class="tx">搜尋</td><td class="tx"></td><td class="tx"></td><td>2,469</td><td>4,444</td><td>157</td><td>288</td><td>4,274.41</td><td>6,009.42</td><td>27.23</td><td>20.87</td><td>213.97</td><td>171.85</td><td>3,284.65</td><td>6,817.03</td><td>19.98</td><td>34.97</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>4 支最高成效活動本週點擊 2,639 次（前週 510 次），費用 6,378.44 元（前週 7,509.3 元），平均單次點擊 2.42 元（前週 14.72 元）。</p></li>
+<li><b>02</b><p>「台北桃園-最高成效-202605」點擊 1,007 次（前週 93 次），費用 1,833.86 元（前週 2,593.83 元）。</p></li>
+<li><b>03</b><p>搜尋活動本週點擊 332 次（前週 288 次），費用 7,706.61 元（前週 6,009.42 元）。本週報表列出 10 支名稱帶「_202612」的搜尋活動，前週都是 0，合計點擊 175 次、費用 3,432.2 元；其餘 157 次點擊、4,274.41 元來自未列在報表的搜尋活動。</p></li>
+<li><b>04</b><p>轉換：帳戶本週 6,805.91 次（前週 293.53 次），轉換價值 41,131.22 元（前週 17,836.78 元）。最高成效活動的轉換由 121.68 次變為 5,852.77 次，單次轉換費用由 61.71 元變為 1.09 元。</p></li>
+<li><b>05</b><p>每次轉換價值（轉換價值 ÷ 轉換）：帳戶本週 6.04 元，前週 60.77 元。</p></li>
+<li><b>06</b><p>報表上的狀態：8 支活動的狀態顯示「出價策略學習中」。</p></li>
+</ol>
+<p class="note-s">數字取自 Google Ads 廣告活動報表（「2026年11月30日 - 2026年12月6日」與「2026年11月23日 - 2026年11月29日」）。「未列在報表的搜尋活動」一列是搜尋總計減去上列搜尋活動的差額，不是報表原有的列。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Google Ads 北區南區帳號 2026/11/30–2026/12/06</p><p>02</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="status-google-goal">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">Google 廣告｜轉換目標｜Google Ads 對照 GA4（2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29）</p>
+<h2>Google Ads 記到 8,656.18 次轉換；GA4 同一週看商品與門市頁事件 2,494 次</h2>
+</div>
+<p class="sub">把 Google Ads 兩個帳號記到的轉換，和同一週 GA4 裡來源為 google / cpc 的實際行為放在一起看。GA4 取「事件」報表（事件名稱 × 最初招攬到使用者的來源/媒介）。</p>
+<p class="tblt">Google Ads 記到的，對照 GA4 看到的</p>
+<div class="tw nar"><table>
+<thead><tr><th>項目</th><th>本週</th><th>前週</th></tr></thead>
+<tbody>
+<tr><td class="k">Google Ads 點擊（兩帳號）</td><td>3,656</td><td>1,091</td></tr>
+<tr><td class="k">GA4 工作階段（google / cpc）</td><td>2,741</td><td>577</td></tr>
+<tr><td class="k">Google Ads 轉換（兩帳號）</td><td>8,656.18</td><td>1,327.94</td></tr>
+<tr><td class="k">GA4 view_item（google / cpc）</td><td>1,848</td><td>482</td></tr>
+<tr><td class="k">GA4 門市與介紹頁事件（google / cpc）</td><td>646</td><td>136</td></tr>
+<tr><td class="k">GA4 加入購物車（google / cpc）</td><td>5</td><td>16</td></tr>
+<tr><td class="k">GA4 購買（google / cpc）</td><td>0</td><td>0</td></tr>
+<tr><td class="k">Google Ads 轉換價值（兩帳號，元）</td><td>51,383.31</td><td>26,147.68</td></tr>
+<tr><td class="k">GA4 購買收益（google / cpc，元）</td><td>0</td><td>0</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>Google Ads 兩帳號本週記到 8,656.18 次轉換（前週 1,327.94 次）；GA4 同一週 google / cpc 的 view_item 加門市與介紹頁事件是 2,494 次（前週 618 次）。</p></li>
+<li><b>02</b><p>轉換增加集中在最高成效活動：兩帳號合計由 158.68 次變為 6,851.74 次，同期點擊由 611 次變為 3,081 次，平均每次點擊記到 2.22 次轉換（前週 0.26 次）。</p></li>
+<li><b>03</b><p>Google Ads 本週記到轉換價值 51,383.31 元（前週 26,147.68 元），每次轉換價值由 19.69 元變為 5.94 元；GA4 同來源的購買收益是 0 元（前週 0 元）。</p></li>
+<li><b>04</b><p>GA4 裡 google / cpc 每個工作階段的 view_item 是 0.67 次、門市與介紹頁事件 0.24 次（前週 0.84 次、0.24 次）。</p></li>
+<li><b>05</b><p>轉換次數與價值仍對不上到店與成交；要確認的項目見「<a href="#g-summary">待解決問題</a>」分頁第 02 頁。</p></li>
+</ol>
+<p class="note-s">門市與介紹頁事件是 23 個門市頁、介紹頁事件的加總。GA4 這份報表沒有廣告活動維度，只能兩個帳號合計對照。GA4 的工作階段取 session_start 事件數，依最初招攬到使用者的來源/媒介歸類。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Google Ads 兩個帳號、GA4 2026/11/30–2026/12/06</p><p>03</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="status-meta">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告｜Meta 廣告帳號「我們是幸福床店」｜2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29</p>
+<h2>本週花費 12,823 元，連結點擊 9,568 次，每次連結點擊成本 1.34 元</h2>
+</div>
+<p class="sub">本週跨兩段活動：10 支品牌認知活動（每支總預算 12,600 元）於 2026/12/01 中午結束；同日晚間上線 10 支流量活動（每間門市一支，每支總預算 6,300 元，土城、博愛 6,000 元，檔期至 2027/01/01）。數據透過 Meta MCP 讀取，帳號時區為洛杉磯。</p>
+<p class="tblt">帳號成效</p>
+<div class="tw nar"><table>
+<thead><tr><th>指標</th><th>本週</th><th>前週</th><th>變化</th><th>變化 %</th></tr></thead>
+<tbody>
+<tr><td class="k">花費（元）</td><td>12,823</td><td>13,009</td><td>-186</td><td>-1.4%</td></tr>
+<tr><td class="k">觸及</td><td>307,825</td><td>520,418</td><td>-212,593</td><td>-40.9%</td></tr>
+<tr><td class="k">曝光</td><td>445,791</td><td>1,020,173</td><td>-574,382</td><td>-56.3%</td></tr>
+<tr><td class="k">連結點擊</td><td>9,568</td><td>1,147</td><td>+8,421</td><td>+734.2%</td></tr>
+<tr><td class="k">每次連結點擊成本（元）</td><td>1.34</td><td>11.34</td><td>-10.00</td><td>-88.2%</td></tr>
+<tr><td class="k">到達頁瀏覽</td><td>6,429</td><td>628</td><td>+5,801</td><td>+923.7%</td></tr>
+<tr><td class="k">到達頁瀏覽 ÷ 連結點擊</td><td>67.2%</td><td>54.8%</td><td>+12.4 個百分點</td><td></td></tr>
+</tbody>
+</table></div>
+<p class="tblt">本週的兩段活動</p>
+<div class="tw nar"><table>
+<thead><tr><th>活動</th><th class="tx">期間</th><th>花費（元）</th><th>曝光</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th><th>到達頁瀏覽 ÷ 連結點擊</th></tr></thead>
+<tbody>
+<tr><td class="k">品牌認知活動（舊）</td><td class="tx">2026/11/30–2026/12/01</td><td>1,904</td><td>156,169</td><td>143</td><td>13.31</td><td>78</td><td>54.5%</td></tr>
+<tr><td class="k">流量活動（新）</td><td class="tx">2026/12/01–2026/12/06</td><td>10,919</td><td>289,622</td><td>9,424</td><td>1.16</td><td>6,351</td><td>67.4%</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">平台</p>
+<div class="tw nar"><table>
+<thead><tr><th>平台</th><th>花費（元）</th><th>花費（前週）</th><th>連結點擊</th><th>連結點擊（前週）</th><th>每次連結點擊成本（元）</th><th>每次連結點擊成本（前週）</th><th>到達頁瀏覽</th><th>到達頁瀏覽（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">Facebook</td><td>6,996</td><td>11,197</td><td>4,960</td><td>634</td><td>1.41</td><td>17.66</td><td>3,691</td><td>349</td></tr>
+<tr><td class="k">Threads</td><td>4,310</td><td>1,785</td><td>3,889</td><td>512</td><td>1.11</td><td>3.49</td><td>2,408</td><td>279</td></tr>
+<tr><td class="k">Audience Network</td><td>1,244</td><td></td><td>435</td><td></td><td>2.86</td><td></td><td>110</td><td></td></tr>
+<tr><td class="k">Instagram</td><td>273</td><td>27</td><td>284</td><td>1</td><td>0.96</td><td>27.00</td><td>218</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">年齡 × 性別</p>
+<div class="tw nar"><table>
+<thead><tr><th>年齡</th><th class="tx">性別</th><th>花費（元）</th><th>花費（前週）</th><th>連結點擊</th><th>連結點擊（前週）</th><th>每次連結點擊成本（元）</th><th>每次連結點擊成本（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">18–24</td><td class="tx">女性</td><td>151</td><td></td><td>135</td><td></td><td>1.12</td><td></td></tr>
+<tr><td class="k">18–24</td><td class="tx">男性</td><td>104</td><td></td><td>98</td><td></td><td>1.06</td><td></td></tr>
+<tr><td class="k">25–34</td><td class="tx">女性</td><td>1,091</td><td>583</td><td>1,031</td><td>154</td><td>1.06</td><td>3.79</td></tr>
+<tr><td class="k">25–34</td><td class="tx">男性</td><td>966</td><td>1,183</td><td>743</td><td>203</td><td>1.30</td><td>5.83</td></tr>
+<tr><td class="k">35–44</td><td class="tx">女性</td><td>1,981</td><td>642</td><td>1,589</td><td>90</td><td>1.25</td><td>7.13</td></tr>
+<tr><td class="k">35–44</td><td class="tx">男性</td><td>1,243</td><td>1,536</td><td>1,002</td><td>128</td><td>1.24</td><td>12.00</td></tr>
+<tr><td class="k">45–54</td><td class="tx">女性</td><td>2,218</td><td>1,173</td><td>1,761</td><td>103</td><td>1.26</td><td>11.39</td></tr>
+<tr><td class="k">45–54</td><td class="tx">男性</td><td>1,282</td><td>2,263</td><td>782</td><td>150</td><td>1.64</td><td>15.09</td></tr>
+<tr><td class="k">55–64</td><td class="tx">女性</td><td>1,434</td><td>1,374</td><td>1,074</td><td>74</td><td>1.34</td><td>18.57</td></tr>
+<tr><td class="k">55–64</td><td class="tx">男性</td><td>955</td><td>2,067</td><td>505</td><td>115</td><td>1.89</td><td>17.97</td></tr>
+<tr><td class="k">65 以上</td><td class="tx">女性</td><td>780</td><td>896</td><td>542</td><td>51</td><td>1.44</td><td>17.57</td></tr>
+<tr><td class="k">65 以上</td><td class="tx">男性</td><td>557</td><td>1,208</td><td>269</td><td>73</td><td>2.07</td><td>16.55</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>本週花費 12,823 元（前週 13,009 元），連結點擊 9,568 次（前週 1,147 次），每次連結點擊成本由 11.34 元變為 1.34 元；到達頁瀏覽 6,429 次（前週 628 次）。</p></li>
+<li><b>02</b><p>本週分成兩段：品牌認知活動（2026/11/30–2026/12/01）花費 1,904 元、連結點擊 143 次；流量活動（2026/12/01–2026/12/06）花費 10,919 元、連結點擊 9,424 次，佔本週連結點擊 98.5%。</p></li>
+<li><b>03</b><p>曝光由 1,020,173 次變為 445,791 次，觸及由 520,418 變為 307,825。每千次曝光成本：流量活動 37.70 元，前週品牌認知活動 12.75 元。</p></li>
+<li><b>04</b><p>女性佔本週花費 59.7%（前週 35.9%）；35–54 歲女性佔 32.7%（前週 14.0%）；55 歲以上佔 29.1%（前週 42.6%）。</p></li>
+</ol>
+<p class="note-s">每次連結點擊成本＝花費 ÷ 連結點擊。性別未知的花費本週 61 元、前週 84 元，未列入年齡 × 性別表。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Meta 廣告帳號 2026/11/30–2026/12/06</p><p>04</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="status-meta-ads">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告｜廣告組類型與門市｜2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29</p>
+<h2>名單組連結點擊 4,175 次、高速成效組 5,392 次；各門市每次連結點擊成本 0.59–2.05 元</h2>
+</div>
+<p class="sub">依廣告組名稱分成名單、高速成效兩類，依廣告組名稱開頭分門市。兩週的活動目標不同：前週全是品牌認知活動，本週大部分是流量活動。</p>
+<p class="tblt">廣告組類型</p>
+<div class="tw nar"><table>
+<thead><tr><th>類型</th><th>花費（元）</th><th>花費（前週）</th><th>連結點擊</th><th>連結點擊（前週）</th><th>每次連結點擊成本（元）</th><th>每次連結點擊成本（前週）</th><th>到達頁瀏覽</th><th>到達頁瀏覽（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">名單</td><td>6,514</td><td>9,832</td><td>4,175</td><td>704</td><td>1.56</td><td>13.97</td><td>2,683</td><td>402</td></tr>
+<tr><td class="k">高速成效</td><td>6,309</td><td>3,177</td><td>5,392</td><td>443</td><td>1.17</td><td>7.17</td><td>3,746</td><td>226</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">門市</p>
+<div class="tw nar"><table>
+<thead><tr><th>門市</th><th>花費（元）</th><th>花費（前週）</th><th>連結點擊</th><th>連結點擊（前週）</th><th>每次連結點擊成本（元）</th><th>每次連結點擊成本（前週）</th><th>到達頁瀏覽</th><th>到達頁瀏覽（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">海佃</td><td>1,472</td><td>1,347</td><td>2,495</td><td>114</td><td>0.59</td><td>11.82</td><td>1,858</td><td>62</td></tr>
+<tr><td class="k">嘉義</td><td>1,259</td><td>1,312</td><td>1,088</td><td>68</td><td>1.16</td><td>19.29</td><td>913</td><td>49</td></tr>
+<tr><td class="k">蘆洲</td><td>1,269</td><td>1,327</td><td>948</td><td>163</td><td>1.34</td><td>8.14</td><td>583</td><td>92</td></tr>
+<tr><td class="k">鳥松</td><td>1,356</td><td>1,289</td><td>799</td><td>96</td><td>1.70</td><td>13.43</td><td>476</td><td>49</td></tr>
+<tr><td class="k">健康</td><td>1,331</td><td>1,353</td><td>761</td><td>86</td><td>1.75</td><td>15.73</td><td>412</td><td>45</td></tr>
+<tr><td class="k">虎尾</td><td>1,228</td><td>1,261</td><td>758</td><td>120</td><td>1.62</td><td>10.51</td><td>451</td><td>66</td></tr>
+<tr><td class="k">裕農</td><td>1,265</td><td>1,238</td><td>748</td><td>82</td><td>1.69</td><td>15.10</td><td>484</td><td>48</td></tr>
+<tr><td class="k">博愛</td><td>1,271</td><td>1,371</td><td>710</td><td>138</td><td>1.79</td><td>9.93</td><td>615</td><td>65</td></tr>
+<tr><td class="k">土城</td><td>1,144</td><td>1,289</td><td>660</td><td>172</td><td>1.73</td><td>7.49</td><td>350</td><td>91</td></tr>
+<tr><td class="k">桃園</td><td>1,228</td><td>1,222</td><td>600</td><td>108</td><td>2.05</td><td>11.31</td><td>287</td><td>61</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>名單組：花費 6,514 元（前週 9,832 元），連結點擊 4,175 次（前週 704 次），到達頁瀏覽 2,683 次（前週 402 次）。</p></li>
+<li><b>02</b><p>高速成效組：花費 6,309 元（前週 3,177 元），連結點擊 5,392 次（前週 443 次），到達頁瀏覽 3,746 次（前週 226 次）。</p></li>
+<li><b>03</b><p>本週連結點擊最多的門市是海佃（2,495 次）、嘉義（1,088 次）、蘆洲（948 次）；最少的是土城（660 次）、桃園（600 次）。</p></li>
+<li><b>04</b><p>每次連結點擊成本最低的是海佃（0.59 元），最高的是桃園（2.05 元）。</p></li>
+</ol>
+<p class="note-s">依廣告組加總，本週含品牌認知活動（2026/11/30–2026/12/01）與流量活動（2026/12/01–2026/12/06）兩段。前週另有 2 支期間內被封存的廣告已計入。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Meta 廣告帳號 2026/11/30–2026/12/06</p><p>05</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="status-meta-dec">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告｜2026/12/01 起的流量活動｜2026/12/01–2026/12/06（2026/12/06 未滿一天）</p>
+<h2>流量活動連結點擊 9,424 次，每次連結點擊成本 1.16 元，每次到達頁瀏覽成本 1.72 元</h2>
+</div>
+<p class="sub">10 支流量活動共 20 個廣告組。目前（2026/12/07 讀取）20 個廣告組都開啟 Advantage+ 受眾，年齡下限 22 歲、建議年齡上限 50 歲（博愛高速成效組為 65 歲）；高速成效組建議性別為女性，名單組不限性別；版位為自動。2026/12/03–2026/12/04（洛杉磯時間）帳號調整過一輪：80 支廣告更新並重新送審，20 個廣告組更新受眾設定（年齡下限由 18 歲改為 22 歲、名單組取消性別限制），另新增 10 支「大吳富貴包」。</p>
+<p class="tblt">每日</p>
+<div class="tw nar"><table>
+<thead><tr><th>日期</th><th>花費（元）</th><th>曝光</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th><th>到達頁瀏覽 ÷ 連結點擊</th></tr></thead>
+<tbody>
+<tr><td class="k">2026/12/01（晚間上線）</td><td>120</td><td>6,830</td><td>121</td><td>0.99</td><td>75</td><td>62.0%</td></tr>
+<tr><td class="k">2026/12/02</td><td>1,893</td><td>47,177</td><td>1,517</td><td>1.25</td><td>997</td><td>65.7%</td></tr>
+<tr><td class="k">2026/12/03</td><td>2,288</td><td>53,041</td><td>1,744</td><td>1.31</td><td>1,219</td><td>69.9%</td></tr>
+<tr><td class="k">2026/12/04</td><td>2,446</td><td>65,598</td><td>2,007</td><td>1.22</td><td>1,353</td><td>67.4%</td></tr>
+<tr><td class="k">2026/12/05</td><td>2,559</td><td>67,741</td><td>2,416</td><td>1.06</td><td>1,615</td><td>66.8%</td></tr>
+<tr><td class="k">2026/12/06（未滿一天）</td><td>1,613</td><td>49,235</td><td>1,619</td><td>1.00</td><td>1,092</td><td>67.4%</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">廣告組的成效目標</p>
+<div class="tw nar"><table>
+<thead><tr><th>成效目標</th><th>廣告組數</th><th>花費（元）</th><th>連結點擊</th><th>到達頁瀏覽</th><th>到達頁瀏覽 ÷ 連結點擊</th><th>每次到達頁瀏覽成本（元）</th></tr></thead>
+<tbody>
+<tr><td class="k">連結點擊次數</td><td>16</td><td>8,808</td><td>7,656</td><td>4,835</td><td>63.2%</td><td>1.82</td></tr>
+<tr><td class="k">連結頁面瀏覽次數</td><td>4</td><td>2,111</td><td>1,768</td><td>1,516</td><td>85.7%</td><td>1.39</td></tr>
+<tr><td class="k">合計</td><td>20</td><td>10,919</td><td>9,424</td><td>6,351</td><td>67.4%</td><td>1.72</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">平台</p>
+<div class="tw nar"><table>
+<thead><tr><th>平台</th><th>花費（元）</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th><th>到達頁瀏覽 ÷ 連結點擊</th><th>每次到達頁瀏覽成本（元）</th></tr></thead>
+<tbody>
+<tr><td class="k">Facebook</td><td>5,341</td><td>4,882</td><td>1.09</td><td>3,650</td><td>74.8%</td><td>1.46</td></tr>
+<tr><td class="k">Threads</td><td>4,064</td><td>3,824</td><td>1.06</td><td>2,371</td><td>62.0%</td><td>1.71</td></tr>
+<tr><td class="k">Audience Network</td><td>1,244</td><td>435</td><td>2.86</td><td>110</td><td>25.3%</td><td>11.31</td></tr>
+<tr><td class="k">Instagram</td><td>270</td><td>284</td><td>0.95</td><td>218</td><td>76.8%</td><td>1.24</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">年齡 × 性別</p>
+<div class="tw nar"><table>
+<thead><tr><th>年齡</th><th class="tx">性別</th><th>花費（元）</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th></tr></thead>
+<tbody>
+<tr><td class="k">18–24</td><td class="tx">女性</td><td>151</td><td>135</td><td>1.12</td><td>80</td></tr>
+<tr><td class="k">18–24</td><td class="tx">男性</td><td>104</td><td>98</td><td>1.06</td><td>66</td></tr>
+<tr><td class="k">25–34</td><td class="tx">女性</td><td>1,020</td><td>1,016</td><td>1.00</td><td>698</td></tr>
+<tr><td class="k">25–34</td><td class="tx">男性</td><td>809</td><td>708</td><td>1.14</td><td>486</td></tr>
+<tr><td class="k">35–44</td><td class="tx">女性</td><td>1,905</td><td>1,579</td><td>1.21</td><td>1,136</td></tr>
+<tr><td class="k">35–44</td><td class="tx">男性</td><td>1,042</td><td>983</td><td>1.06</td><td>671</td></tr>
+<tr><td class="k">45–54</td><td class="tx">女性</td><td>2,047</td><td>1,750</td><td>1.17</td><td>1,210</td></tr>
+<tr><td class="k">45–54</td><td class="tx">男性</td><td>996</td><td>765</td><td>1.30</td><td>544</td></tr>
+<tr><td class="k">55–64</td><td class="tx">女性</td><td>1,175</td><td>1,068</td><td>1.10</td><td>693</td></tr>
+<tr><td class="k">55–64</td><td class="tx">男性</td><td>642</td><td>490</td><td>1.31</td><td>324</td></tr>
+<tr><td class="k">65 以上</td><td class="tx">女性</td><td>610</td><td>532</td><td>1.15</td><td>277</td></tr>
+<tr><td class="k">65 以上</td><td class="tx">男性</td><td>368</td><td>264</td><td>1.39</td><td>143</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>完整投放日（2026/12/02–2026/12/05，共 4 天）平均每天花費 2,296 元、連結點擊 1,921 次、到達頁瀏覽 1,296 次；前週品牌認知活動平均每天花費 1,858 元、連結點擊 164 次、到達頁瀏覽 90 次。</p></li>
+<li><b>02</b><p>流量活動每次連結點擊成本 1.16 元、每次到達頁瀏覽成本 1.72 元；前週品牌認知活動分別是 11.34 元、20.71 元。</p></li>
+<li><b>03</b><p>成效目標為「連結點擊次數」的 16 個廣告組（健康、土城、桃園、海佃、蘆洲、虎尾、裕農、鳥松）：到達頁瀏覽 ÷ 連結點擊 63.2%，每次到達頁瀏覽成本 1.82 元。</p></li>
+<li><b>04</b><p>成效目標為「連結頁面瀏覽次數」的 4 個廣告組（博愛、嘉義）：到達頁瀏覽 ÷ 連結點擊 85.7%，每次到達頁瀏覽成本 1.39 元。</p></li>
+<li><b>05</b><p>Audience Network 花費 1,244 元、到達頁瀏覽 110 次，每次到達頁瀏覽成本 11.31 元（Facebook 為 1.46 元）；其中桃園門市 449 元，佔該門市流量活動花費 42.5%。</p></li>
+<li><b>06</b><p>女性佔流量活動花費 63.3%，35–54 歲女性佔 36.2%，55 歲以上佔 25.6%；前週品牌認知活動分別是 35.9%、14.0%、42.6%。</p></li>
+</ol>
+<p class="note-s">每次到達頁瀏覽成本＝花費 ÷ 到達頁瀏覽。成效目標依廣告組目前的設定歸類。性別未知的花費 50 元未列入年齡 × 性別表。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Meta 廣告帳號 2026/12/01–2026/12/06</p><p>06</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="status-meta-dec-ads">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告｜2026/12/01 起的流量活動｜逐支廣告加總｜2026/12/01–2026/12/06</p>
+<h2>花費前四名的素材佔 62.7%；海佃有一個廣告組的花費不到該店的 15%</h2>
+</div>
+<p class="sub">把流量活動的廣告逐支讀出（有花費的 72 支），依門市、廣告組、素材主題加總。預算設在活動層，由系統在同一支活動的兩個廣告組之間分配。素材主題取廣告名稱最後一段。</p>
+<p class="tblt">門市與兩個廣告組的花費</p>
+<div class="tw nar"><table>
+<thead><tr><th>門市</th><th>花費（元）</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th><th>名單組花費（元）</th><th>高速成效組花費（元）</th></tr></thead>
+<tbody>
+<tr><td class="k">海佃</td><td>1,279</td><td>2,476</td><td>0.52</td><td>1,845</td><td>10</td><td>1,269</td></tr>
+<tr><td class="k">鳥松</td><td>1,146</td><td>784</td><td>1.46</td><td>467</td><td>738</td><td>408</td></tr>
+<tr><td class="k">健康</td><td>1,122</td><td>749</td><td>1.50</td><td>407</td><td>900</td><td>222</td></tr>
+<tr><td class="k">裕農</td><td>1,102</td><td>735</td><td>1.50</td><td>476</td><td>642</td><td>460</td></tr>
+<tr><td class="k">蘆洲</td><td>1,074</td><td>931</td><td>1.15</td><td>574</td><td>342</td><td>732</td></tr>
+<tr><td class="k">嘉義</td><td>1,057</td><td>1,080</td><td>0.98</td><td>910</td><td>397</td><td>660</td></tr>
+<tr><td class="k">桃園</td><td>1,056</td><td>590</td><td>1.79</td><td>280</td><td>524</td><td>532</td></tr>
+<tr><td class="k">博愛</td><td>1,054</td><td>688</td><td>1.53</td><td>606</td><td>532</td><td>522</td></tr>
+<tr><td class="k">虎尾</td><td>1,045</td><td>746</td><td>1.40</td><td>446</td><td>829</td><td>216</td></tr>
+<tr><td class="k">土城</td><td>984</td><td>645</td><td>1.53</td><td>340</td><td>578</td><td>406</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">素材主題</p>
+<div class="tw nar"><table>
+<thead><tr><th>素材主題</th><th>有花費的廣告數</th><th>花費（元）</th><th>連結點擊</th><th>每次連結點擊成本（元）</th><th>到達頁瀏覽</th><th>到達頁瀏覽 ÷ 連結點擊</th></tr></thead>
+<tbody>
+<tr><td class="k">大吳床墊大對決</td><td>8</td><td>3,157</td><td>2,394</td><td>1.32</td><td>1,769</td><td>74%</td></tr>
+<tr><td class="k">床墊大對決</td><td>3</td><td>1,434</td><td>991</td><td>1.45</td><td>763</td><td>77%</td></tr>
+<tr><td class="k">大吳麻豆月中</td><td>1</td><td>1,144</td><td>2,322</td><td>0.49</td><td>1,762</td><td>76%</td></tr>
+<tr><td class="k">大吳40歲身材</td><td>3</td><td>1,106</td><td>720</td><td>1.54</td><td>457</td><td>63%</td></tr>
+<tr><td class="k">大吳不折被子</td><td>3</td><td>801</td><td>785</td><td>1.02</td><td>470</td><td>60%</td></tr>
+<tr><td class="k">秋冬被動畫</td><td>16</td><td>730</td><td>330</td><td>2.21</td><td>127</td><td>38%</td></tr>
+<tr><td class="k">睡眠冷知識</td><td>5</td><td>654</td><td>540</td><td>1.21</td><td>301</td><td>56%</td></tr>
+<tr><td class="k">大吳富貴包</td><td>8</td><td>621</td><td>348</td><td>1.78</td><td>161</td><td>46%</td></tr>
+<tr><td class="k">大吳八大床</td><td>7</td><td>548</td><td>306</td><td>1.79</td><td>136</td><td>44%</td></tr>
+<tr><td class="k">工廠ASMR</td><td>1</td><td>314</td><td>322</td><td>0.98</td><td>209</td><td>65%</td></tr>
+<tr><td class="k">12月主活動</td><td>6</td><td>30</td><td>36</td><td>0.83</td><td>18</td><td>50%</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>花費前四名的素材是「大吳床墊大對決」、「床墊大對決」、「大吳麻豆月中」、「大吳40歲身材」，合計 6,841 元，佔逐支加總的 62.7%。</p></li>
+<li><b>02</b><p>連結點擊最多的單支廣告是海佃高速成效組的「大吳麻豆月中」：花費 1,144 元、連結點擊 2,322 次，每次 0.49 元，佔流量活動連結點擊的 24.7%。</p></li>
+<li><b>03</b><p>「12月主活動」合計花費 30 元、連結點擊 36 次，有花費的廣告 6 支。</p></li>
+<li><b>04</b><p>同一間門市兩個廣告組的花費差距：海佃名單組 10 元、高速成效組 1,269 元。</p></li>
+</ol>
+<p class="note-s">素材主題表列出花費 300 元以上的素材，另列「12月主活動」。逐支加總（花費 10,919 元、連結點擊 9,396 次）與廣告組加總（10,919 元、9,424 次）略有出入，來自讀取時間差與未列入的零花費廣告。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Meta 廣告帳號 2026/12/01–2026/12/06</p><p>07</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="status-meta-ga4">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告｜Meta 對照 GA4｜2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29</p>
+<h2>Meta 連結點擊 9,568 次，GA4 記到廣告參數帶進的工作階段 12,641 個，進站後看商品 136 次</h2>
+</div>
+<p class="sub">Meta 的連結點擊與到達頁瀏覽，對照 GA4「事件」報表（事件名稱 × 最初招攬到使用者的來源/媒介）與「流量開發」報表。本週 GA4 裡的廣告網址參數有兩種媒介：paid（前幾週就有）與 page_link（本週新出現）。</p>
+<p class="tblt">點擊對照進站</p>
+<div class="tw nar"><table>
+<thead><tr><th>平台</th><th class="tx">週</th><th>Meta 連結點擊</th><th>Meta 到達頁瀏覽</th><th>GA4 工作階段（媒介 paid）</th><th>GA4 工作階段（媒介 page_link）</th></tr></thead>
+<tbody>
+<tr><td class="k">Facebook</td><td class="tx">本週</td><td>4,960</td><td>3,691</td><td>3,129</td><td>3,880</td></tr>
+<tr><td class="k">Threads</td><td class="tx">本週</td><td>3,889</td><td>2,408</td><td>1,434</td><td>3,464</td></tr>
+<tr><td class="k">Instagram</td><td class="tx">本週</td><td>284</td><td>218</td><td>143</td><td>244</td></tr>
+<tr><td class="k">Audience Network</td><td class="tx">本週</td><td>435</td><td>110</td><td>81</td><td>194</td></tr>
+<tr><td class="k">來源顯示為 {{site_source_name}}</td><td class="tx">本週</td><td></td><td></td><td></td><td>72</td></tr>
+<tr><td class="k">合計</td><td class="tx">本週</td><td>9,568</td><td>6,429</td><td>4,787</td><td>7,854</td></tr>
+<tr><td class="k">Facebook</td><td class="tx">前週</td><td>634</td><td>349</td><td>721</td><td>0</td></tr>
+<tr><td class="k">Threads</td><td class="tx">前週</td><td>512</td><td>279</td><td>521</td><td>0</td></tr>
+<tr><td class="k">Instagram</td><td class="tx">前週</td><td>1</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td class="k">合計</td><td class="tx">前週</td><td>1,147</td><td>628</td><td>1,245</td><td>0</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">進站後的行為（GA4 事件報表）</p>
+<div class="tw nar"><table>
+<thead><tr><th>來源／媒介</th><th>工作階段</th><th>工作階段（前週）</th><th>每個工作階段頁數</th><th>每個工作階段頁數（前週）</th><th>view_item</th><th>view_item（前週）</th><th>門市與介紹頁事件</th><th>門市與介紹頁事件（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">fb / paid</td><td>3,129</td><td>721</td><td>1.27</td><td>1.04</td><td>69</td><td>0</td><td>73</td><td>2</td></tr>
+<tr><td class="k">fb / page_link</td><td>3,880</td><td>0</td><td>1.19</td><td></td><td>48</td><td>0</td><td>78</td><td>0</td></tr>
+<tr><td class="k">th / paid</td><td>1,434</td><td>521</td><td>1.07</td><td>1.01</td><td>4</td><td>0</td><td>9</td><td>0</td></tr>
+<tr><td class="k">th / page_link</td><td>3,464</td><td>0</td><td>1.07</td><td></td><td>12</td><td>0</td><td>18</td><td>0</td></tr>
+<tr><td class="k">ig（paid 與 page_link）</td><td>387</td><td>3</td><td>1.28</td><td>1.00</td><td>3</td><td>0</td><td>4</td><td>0</td></tr>
+<tr><td class="k">an（paid 與 page_link）</td><td>275</td><td>0</td><td>1.28</td><td></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="k">google / cpc</td><td>2,741</td><td>577</td><td>1.68</td><td>3.18</td><td>1,848</td><td>482</td><td>646</td><td>136</td></tr>
+</tbody>
+</table></div>
+<p class="tblt">管道群組（GA4 流量開發報表）</p>
+<div class="tw nar"><table>
+<thead><tr><th>管道群組</th><th>工作階段</th><th>工作階段（前週）</th><th>平均參與時間（秒）</th><th>平均參與時間（前週）</th></tr></thead>
+<tbody>
+<tr><td class="k">Paid Social</td><td>3,109</td><td>720</td><td>5.18</td><td>0.75</td></tr>
+<tr><td class="k">Paid Other</td><td>1,499</td><td>508</td><td>3.13</td><td>0.10</td></tr>
+<tr><td class="k">Organic Social</td><td>4,602</td><td>133</td><td>4.82</td><td>20.79</td></tr>
+<tr><td class="k">Unassigned</td><td>3,800</td><td>42</td><td>1.95</td><td>16.62</td></tr>
+<tr><td class="k">Paid Search</td><td>460</td><td>383</td><td>84.25</td><td>77.66</td></tr>
+<tr><td class="k">Cross-network</td><td>2,357</td><td>234</td><td>34.85</td><td>51.84</td></tr>
+</tbody>
+</table></div>
+<ol class="facts">
+<li><b>01</b><p>本週 Meta 連結點擊 9,568 次、到達頁瀏覽 6,429 次；GA4 事件報表記到媒介 paid 的工作階段 4,787 個、媒介 page_link 的 7,854 個，合計 12,641 個（前週合計 1,245 個，全部是媒介 paid）。</p></li>
+<li><b>02</b><p>媒介 page_link 的來源本週才出現，來源值有 an、fb、fb-SiteLink、ig、th、{{site_source_name}}。GA4 預設管道把它們歸在 Organic Social 與 Unassigned：這兩個管道的工作階段由前週 133、42 個變為 4,602、3,800 個。</p></li>
+<li><b>03</b><p>進站後行為：Meta 廣告來源合計 view_item 136 次、門市與介紹頁事件 182 次（前週 0 次、2 次）；每個工作階段頁數在 1.07–1.28 之間。</p></li>
+<li><b>04</b><p>同一週 google / cpc 有 2,741 個工作階段（前週 577 個），平均 1.68 頁（前週 3.18 頁），view_item 1,848 次、門市與介紹頁事件 646 次。</p></li>
+<li><b>05</b><p>平均參與時間：Paid Social 5.18 秒（前週 0.75 秒），Paid Other 3.13 秒（前週 0.10 秒），Organic Social 4.82 秒，Unassigned 1.95 秒；Paid Search 84.25 秒。</p></li>
+</ol>
+<p class="note-s">GA4 事件報表的工作階段取 session_start 事件數，依最初招攬到使用者的來源/媒介歸類；fb 含 fb-SiteLink。流量開發報表依工作階段歸因，兩張表的工作階段數不會相等。門市與介紹頁事件是 23 個門市頁、介紹頁事件的加總。GA4 的一週是台灣時間，Meta 是洛杉磯時間，兩者相差 16 小時。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況 ｜ 數據：Meta 廣告帳號、GA4 2026/11/30–2026/12/06</p><p>08</p></div>
+</div>
+</section>
+
+</main>
+<main id="tab-google" role="tabpanel" hidden>
+
+<section class="slide alt t2" id="g-update">
+<div class="in cp">
+<div class="panel">
+<h3>2026/12/07 更新</h3>
+<p>本分頁只列還沒解決、或還沒辦法確認的項目。FB／IG 在第 01 頁，數字是 2026/12/01–2026/12/06 的流量活動。Google 在第 02–06 頁：第 02、05 頁的數字是 2026/11/30–2026/12/06 的廣告活動報表；第 03、04 頁的後台畫面是 2026/10/03–2026/11/01，要等後台的轉換動作明細才能更新。每週數字在<a href="#proposal">「廣告數據現況」分頁</a>。</p>
+</div>
+</div>
+</section>
+
+<section class="slide alt t2" id="g-meta-now">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">FB／IG 廣告：待解決問題（2026/12/07）</p>
+<h2>改成流量目標後，要處理的是成效目標、網址參數、版位與預算分配</h2>
+</div>
+<div class="band"><p><b>本頁範圍：</b>2026/12/01 上線的 10 支流量活動（20 個廣告組、90 支廣告）。數字是 2026/12/01–2026/12/06，明細在<a href="#status-meta-dec">「廣告數據現況」分頁第 06–08 頁</a>。</p></div>
+<table>
+<colgroup><col style="width:6%"><col style="width:44%"><col style="width:36%"><col style="width:14%"></colgroup>
+<thead><tr><th>#</th><th>現況</th><th>要處理的事</th><th>由誰處理</th></tr></thead>
+<tbody>
+<tr><td class="k" data-label="#">1</td><td data-label="現況">20 個廣告組裡，16 個的成效目標是「連結點擊次數」，4 個（博愛、嘉義）是「連結頁面瀏覽次數」；到達頁瀏覽 ÷ 連結點擊分別是 63.2%、85.7%，每次到達頁瀏覽成本 1.82 元、1.39 元。</td><td data-label="要處理的事">依 2026/12/04 會議結論改用「連結頁面瀏覽次數」。已發布的廣告組不能改，要另建用廣告組合預算的活動做對照。</td><td data-label="由誰處理">貴司投放人員</td></tr>
+<tr><td class="k" data-label="#">2</td><td data-label="現況">90 支廣告的網址參數都是 utm_medium=page_link，沒有分成 link 與 page_link 兩種。GA4 裡媒介 page_link 的工作階段 7,854 個，媒介 link 的 40 個。</td><td data-label="要處理的事">建對照活動時，連結點擊那兩組的媒介填 link，連結頁面瀏覽那兩組填 page_link，GA4 才分得出兩種成效目標各帶進多少人。</td><td data-label="由誰處理">貴司投放人員</td></tr>
+<tr><td class="k" data-label="#">3</td><td data-label="現況">GA4 預設管道把媒介 page_link 的流量歸在 Organic Social 與 Unassigned：這兩個管道本週 4,602、3,800 個工作階段，前週 133、42 個。另有 72 個工作階段的來源顯示為 {{site_source_name}}。</td><td data-label="要處理的事">看 Meta 廣告帶進的流量時，以 GA4「事件」報表的來源/媒介為準，不看預設管道。來源顯示成巨集字樣的是哪個版位，待查。</td><td data-label="由誰處理">我方說明判讀方式</td></tr>
+<tr><td class="k" data-label="#">4</td><td data-label="現況">Audience Network 花費 1,244 元、到達頁瀏覽 110 次，每次到達頁瀏覽成本 11.31 元（Facebook 1.46 元）；其中桃園門市 449 元。</td><td data-label="要處理的事">版位要不要保留 Audience Network，下次會議討論。</td><td data-label="由誰處理">會議討論</td></tr>
+<tr><td class="k" data-label="#">5</td><td data-label="現況">海佃高速成效組的「大吳麻豆月中」一支廣告佔流量活動連結點擊的 24.7%（每次 0.49 元）；海佃名單組 10 元、高速成效組 1,269 元；「12月主活動」合計花費 30 元。</td><td data-label="要處理的事">預算設在活動層，由系統在兩個廣告組之間分配。要不要改成廣告組合預算，和第 1 項的對照活動一起處理。</td><td data-label="由誰處理">貴司投放人員</td></tr>
+<tr><td class="k" data-label="#">6</td><td data-label="現況">Pixel：廣告組合裡的網站事件選不到正確選項；貴司投放人員的帳號沒有最高權限。</td><td data-label="要處理的事">我方取得 Pixel 權限後檢查並埋設網站事件。</td><td data-label="由誰處理">我方</td></tr>
+</tbody>
+</table>
+<div class="note"><p><b>執行方式：</b>帳號設定由貴司投放人員操作；我方提供要改什麼、改成什麼。2026/12/06 的數字讀取於台灣時間 2026/12/07 上午 10 點 25 分（洛杉磯時間 2026/12/06 下午 6 點 25 分），當天尚未結束。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 廣告數據現況與待解決問題 ｜ 數據：Meta 廣告帳號、GA4 2026/12/01–2026/12/06</p><p>01</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="g-summary">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">Google 廣告 一頁看懂（2026/12/07 更新）</p>
+<h2>兩件事要確認：轉換記到的是哪些動作，來電、取得路線、商店造訪有沒有納入目標</h2>
+</div>
+<div class="band"><p><b>本頁範圍：</b>只看 Google Ads 的兩個廣告帳號——中區帳號、北區南區帳號（後台畫面與表格裡寫「北區」的是同一個帳號）。數字是 2026/11/30–2026/12/06 對照 2026/11/23–2026/11/29，明細在<a href="#status-google">「廣告數據現況」分頁第 01–03 頁</a>。FB／IG 的待解決問題在<a href="#g-meta-now">本分頁第 01 頁</a>。</p></div>
+<ol class="facts probs">
+<li><b>問題一</b><div class="col">
+<p><b>轉換記到的是哪些動作，還看不出來。</b>兩個帳號本週記到 8,656.18 次轉換（前週 1,327.94 次），點擊 3,656 次，平均每次點擊記到 2.37 次轉換；其中最高成效活動由 158.68 次變為 6,851.74 次。每次轉換價值是中區 5.54 元、北區南區 6.04 元。GA4 同一週 google / cpc 的 view_item 加門市與介紹頁事件是 2,494 次，購買 0 筆。廣告活動報表沒有轉換動作明細，要看兩個帳號的轉換動作明細才知道。對照表見<a href="#status-google-goal">「廣告數據現況」分頁第 03 頁</a>。</p>
+</div></li>
+<li><b>問題二</b><div class="col">
+<p><b>來電、取得路線、商店造訪有沒有納入目標，還沒確認。</b>2026/10/03–2026/11/01 的後台畫面裡，北區南區帳號 30 天取得路線 390、來電 115、商店造訪 322，合計 827 次，全部在帳戶目標之外。本週的廣告活動報表看不出現在是否已納入。調整細節見第 03 頁。</p>
+<div class="geo2">
+<figure><a href="n-conversions-2.jpg" target="_blank" rel="noopener"><img src="n-conversions-2.jpg" width="2045" height="1136" alt="北區帳號所有轉換第 2 頁截圖" loading="lazy"></a><figcaption>截圖・北區帳號 所有轉換（第 2 頁）：Clicks to call 115.00、Local actions - Directions 390.00，「已納入帳戶層級目標」兩列都是「否」</figcaption></figure>
+<figure><a href="n-conversions-1.jpg" target="_blank" rel="noopener"><img src="n-conversions-1.jpg" width="2028" height="1182" alt="北區帳號所有轉換第 1 頁截圖" loading="lazy"></a><figcaption>截圖・北區帳號 所有轉換（第 1 頁）：Store visits 322.08，追蹤狀態「需要處理」，已納入帳戶層級目標「否」</figcaption></figure>
+</div>
+</div></li>
+</ol>
+<div class="note"><p><b>待確認：</b>兩個帳號把 24 個「各門市頁／介紹頁瀏覽」做成轉換動作，用途是什麼？是為了統計逛各店的需求嗎？見第 04 頁。交操作者的調整清單在第 05 頁。</p></div>
+<div class="note"><p><b>結果指標（每週看）：</b>平均單次點擊，搜尋活動中區 10.68 元（前週 13.6 元）、北區南區 23.21 元（前週 20.87 元）；最高成效活動中區 8.19 元（前週 28.96 元）、北區南區 2.42 元（前週 14.72 元）。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 Google 廣告檢視 ｜ 數據：Google Ads 廣告活動報表、GA4 2026/11/30–2026/12/06；後台截圖 2026-10-03 – 11-01</p><p>02</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="g-issue3">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">調整重點｜後台畫面 2026/10/03–2026/11/01，現況待確認</p>
+<h2>來電、取得路線、商店造訪：納入目標，價值給最高</h2>
+</div>
+<table>
+<colgroup><col style="width:30%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:30%"></colgroup>
+<thead><tr><th>轉換動作</th><th>Google 帳號</th><th>30 天次數</th><th>已納入帳戶層級目標</th><th>追蹤狀態</th></tr></thead>
+<tbody>
+<tr><td data-label="轉換動作">Local actions - Directions（取得路線）</td><td data-label="Google 帳號">北區</td><td class="em" data-label="30 天次數">390.00</td><td class="em" data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">有效</td></tr>
+<tr><td data-label="轉換動作">Clicks to call（來電點擊）</td><td data-label="Google 帳號">北區</td><td class="em" data-label="30 天次數">115.00</td><td class="em" data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">有效</td></tr>
+<tr><td data-label="轉換動作">Store visits（商店造訪）</td><td data-label="Google 帳號">北區</td><td class="em" data-label="30 天次數">322.08</td><td class="em" data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">需要處理（橘色警示）</td></tr>
+<tr><td data-label="轉換動作">Local actions - Website visits</td><td data-label="Google 帳號">北區</td><td data-label="30 天次數">71.00</td><td data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">有效</td></tr>
+<tr><td data-label="轉換動作">Local actions - Other engagements</td><td data-label="Google 帳號">北區</td><td data-label="30 天次數">3,273.00</td><td data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">有效</td></tr>
+<tr><td data-label="轉換動作">Conversation started（訊息）</td><td data-label="Google 帳號">北區</td><td data-label="30 天次數">2.00</td><td data-label="已納入帳戶層級目標">是</td><td data-label="追蹤狀態">正在等待轉換</td></tr>
+<tr><td data-label="轉換動作">Local actions - Website visits</td><td data-label="Google 帳號">中區</td><td data-label="30 天次數">13.00</td><td data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">有效</td></tr>
+<tr><td data-label="轉換動作">Local actions - Menu views</td><td data-label="Google 帳號">中區</td><td data-label="30 天次數">0.00</td><td data-label="已納入帳戶層級目標">否</td><td data-label="追蹤狀態">沒有新的轉換</td></tr>
+</tbody>
+</table>
+<p class="sub">中區截圖第一列被切掉，取得路線與來電兩列沒有拍到，列入待核對。</p>
+<div class="geo2">
+<div class="panel">
+<h3>對照：2026/10/03–2026/11/01 納入帳戶目標的是什麼</h3>
+<ul>
+<li>北區納入的是 9 個「各門市頁瀏覽」（30 天合計 398.15 次，每次 1 元或 0 元）、購買（0 次）、btn_car（0 次）、conversation started（2 次）。</li>
+<li>中區納入的是 view_item、PAGE_VIEW、2 個門市頁、5 個介紹頁、全國門市頁面。</li>
+<li>也就是：當時出價在學「看頁面」；納入這三個動作後學「聯絡與找路」。現在納入的是哪些動作，要看轉換動作明細。</li>
+</ul>
+</div>
+<div class="panel">
+<h3>該怎麼排價值</h3>
+<ol>
+<li>來電點擊、取得路線、商店造訪設為主要動作、納入帳戶層級目標，價值給最高一階。這三個動作代表客人已經查地址或聯繫，價值遠高於單純瀏覽。</li>
+<li>商店造訪在後台畫面上是「需要處理」，先把警示處理掉，數據才會穩。</li>
+<li>門市頁瀏覽放中間一階、商品頁瀏覽放最低一階或觀察用；價值階梯由高到低＝聯繫與找路 ＞ 門市頁 ＞ 商品頁。實際數字與操作者一起定。</li>
+</ol>
+</div>
+</div>
+<div class="note"><p><b>Google 官方說明：</b>「針對有設定本地動作的廣告主，建議在最高成效廣告活動中採用『目標廣告投資報酬率』或『盡量提高轉換價值』出價策略。」「使用『盡量提高轉換價值』策略時，務必為本地動作指定適當的轉換價值。」（<a href="https://support.google.com/google-ads/answer/9013908?hl=zh-Hant" target="_blank" rel="noopener">關於本地動作轉換</a>）。把本地動作納入目標、給上價值，就是官方建議的用法。</p></div>
+<div class="geo2">
+<figure><a href="n-conversions-2.jpg" target="_blank" rel="noopener"><img src="n-conversions-2.jpg" width="2045" height="1136" alt="北區帳號所有轉換第 2 頁截圖" loading="lazy"></a><figcaption>北區帳號 所有轉換（第 2 頁）：取得路線 390、來電 115、Other engagements 3,273，納入帳戶目標皆為「否」</figcaption></figure>
+<figure><a href="n-conversions-1.jpg" target="_blank" rel="noopener"><img src="n-conversions-1.jpg" width="2028" height="1182" alt="北區帳號所有轉換第 1 頁截圖" loading="lazy"></a><figcaption>北區帳號 所有轉換（第 1 頁）：Store visits 322.08「需要處理」、7 個介紹頁 30 天合計 1 次</figcaption></figure>
+</div>
+<div class="note" data-status="now"><p><b>2026/12/07 現況：</b>待後台確認。手上的廣告活動報表沒有轉換動作明細，看不出來電、取得路線、商店造訪是否已納入帳戶層級目標。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 Google 廣告檢視 ｜ 數據：Google Ads 後台截圖 2026-10-03 – 11-01</p><p>03</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="g-question">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">待確認</p>
+<h2>把「瀏覽各門市頁」做成轉換，是為了統計逛各店的需求嗎？</h2>
+</div>
+<div class="band"><p><b>請操作者回答：</b>兩個帳號合計 24 個「各門市頁／介紹頁瀏覽」轉換動作，用途是什麼？若是要知道各店頁面被看幾次，GA4 報表可以直接看；改成次要動作留著統計，帳戶目標就能集中在聯絡與到店。</p></div>
+<p class="sub">動作全名為「我們是幸福床店_TW - GA4 (web) ○○門市／○○介紹」，表內省略前綴。</p>
+<div class="geo2">
+<div class="col">
+<h3>中區（8 個）</h3>
+<table>
+<colgroup><col style="width:60%"><col style="width:20%"><col style="width:20%"></colgroup>
+<thead><tr><th>轉換動作</th><th>30 天次數</th><th>轉換價值</th></tr></thead>
+<tbody>
+<tr><td data-label="轉換動作">新竹門市</td><td data-label="30 天次數">56.75</td><td data-label="轉換價值">56.75</td></tr>
+<tr><td data-label="轉換動作">彰化門市</td><td data-label="30 天次數">17.12</td><td data-label="轉換價值">17.12</td></tr>
+<tr><td data-label="轉換動作">新竹竹北介紹</td><td data-label="30 天次數">1.00</td><td data-label="轉換價值">1.00</td></tr>
+<tr><td data-label="轉換動作">新竹光復介紹</td><td data-label="30 天次數">1.00</td><td data-label="轉換價值">1.00</td></tr>
+<tr><td data-label="轉換動作">彰化鹿港介紹</td><td data-label="30 天次數">1.00</td><td data-label="轉換價值">1.00</td></tr>
+<tr><td data-label="轉換動作">台中大里介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">台中北屯介紹</td><td data-label="30 天次數">4.00</td><td data-label="轉換價值">4.00</td></tr>
+<tr><td data-label="轉換動作">全國門市頁面</td><td data-label="30 天次數">24.22</td><td data-label="轉換價值">24.22</td></tr>
+</tbody>
+</table>
+</div>
+<div class="col">
+<h3>北區（16 個）</h3>
+<table>
+<colgroup><col style="width:60%"><col style="width:20%"><col style="width:20%"></colgroup>
+<thead><tr><th>轉換動作</th><th>30 天次數</th><th>轉換價值</th></tr></thead>
+<tbody>
+<tr><td data-label="轉換動作">台中門市</td><td data-label="30 天次數">9.12</td><td data-label="轉換價值">9.12</td></tr>
+<tr><td data-label="轉換動作">台北門市</td><td data-label="30 天次數">59.90</td><td data-label="轉換價值">59.90</td></tr>
+<tr><td data-label="轉換動作">桃園門市</td><td data-label="30 天次數">70.29</td><td class="em" data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">高雄門市</td><td data-label="30 天次數">113.14</td><td data-label="轉換價值">113.14</td></tr>
+<tr><td data-label="轉換動作">雲林門市</td><td data-label="30 天次數">8.00</td><td class="em" data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">新竹門市</td><td data-label="30 天次數">14.21</td><td data-label="轉換價值">14.21</td></tr>
+<tr><td data-label="轉換動作">嘉義門市</td><td data-label="30 天次數">19.00</td><td class="em" data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">彰化門市</td><td data-label="30 天次數">5.10</td><td data-label="轉換價值">5.10</td></tr>
+<tr><td data-label="轉換動作">台南門市</td><td data-label="30 天次數">99.39</td><td data-label="轉換價值">99.39</td></tr>
+<tr><td data-label="轉換動作">桃園介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">台南健康介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">高雄博愛介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">台北蘆洲介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">台南海佃介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+<tr><td data-label="轉換動作">台南永康介紹</td><td data-label="30 天次數">1.00</td><td data-label="轉換價值">1.00</td></tr>
+<tr><td data-label="轉換動作">嘉義南京介紹</td><td data-label="30 天次數">0.00</td><td data-label="轉換價值">0.00</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="panel">
+<h3>三個觀察</h3>
+<ol>
+<li>同一類動作價值不一致：北區桃園門市 70.29 次價值 0、雲林門市 8 次價值 0、嘉義門市 19 次價值 0，其餘每次 1 元。</li>
+<li>北區 7 個「介紹」動作 30 天合計 1 次、中區 5 個介紹動作合計 7 次；把這些動作移到觀察用，帳戶目標的訊號會更集中。</li>
+<li>有統計需求可以留著當「次要動作」：只記錄、觀察用，報表照樣看得到各店次數。Google 官方說明：主要動作「會列在報表的『轉換』欄並用於出價」，次要動作「僅供觀察」（<a href="https://support.google.com/google-ads/answer/11461796?hl=zh-Hant" target="_blank" rel="noopener">關於主要和次要轉換動作</a>）。</li>
+</ol>
+</div>
+<figure><a href="n-conversions-stores.jpg" target="_blank" rel="noopener"><img src="n-conversions-stores.jpg" width="1977" height="1241" alt="北區帳號購買分組下門市頁瀏覽動作截圖" loading="lazy"></a><figcaption>北區帳號 所有轉換：「購買（帳戶預設目標）」分組下 9 個門市頁瀏覽動作，桃園／雲林／嘉義價值為 0</figcaption></figure>
+<div class="note" data-status="now"><p><b>2026/12/07 現況：</b>待後台確認。這 24 個轉換動作現在是主要還是次要動作、價值各是多少，需要後台的轉換動作明細。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 Google 廣告檢視 ｜ 數據：Google Ads 後台截圖 2026-10-03 – 11-01</p><p>04</p></div>
+</div>
+</section>
+
+<section class="slide t1" id="g-actions">
+<div class="in">
+<div class="hd">
+<p class="eyebrow">調整清單（2026/12/07 更新）</p>
+<h2>交操作者在後台改：要改什麼、改成什麼</h2>
+</div>
+<table>
+<colgroup><col style="width:6%"><col style="width:30%"><col style="width:30%"><col style="width:34%"></colgroup>
+<thead><tr><th>#</th><th>項目（現況）</th><th>改成</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td class="k" data-label="#">1</td><td data-label="項目（現況）">11 支活動的出價策略還是「盡量提高轉換價值」：中區最高成效「新竹親臨門市-Performance Max-3-202607」，以及名稱帶「_202612」的搜尋活動 10 支（中區大里；北區南區裕農、蘆洲、健康、桃園、土城、嘉義、鳥松、博愛、海佃）。本週這 11 支的每次轉換價值在 2.71–6.80 元之間</td><td data-label="改成">各轉換動作的價值排好之前，改「盡量爭取轉換」</td><td data-label="說明">讓系統在價值重設前先追轉換次數；價值排好後再評估回價值型出價</td></tr>
+<tr><td class="k" data-label="#">2</td><td data-label="項目（現況）">6 支最高成效活動的活動層級轉換目標：本週轉換由前週 158.68 次變為 6,851.74 次，目標現在設的是哪些動作，報表看不出來</td><td data-label="改成">確認目標是本地動作（來電、取得路線、商店造訪）；不是的話改成這三個</td><td data-label="說明">活動層級的目標決定這支活動的出價在追什麼</td></tr>
+<tr><td class="k" data-label="#">3</td><td data-label="項目（現況）">來電點擊、取得路線、商店造訪：2026/10/03–2026/11/01 的後台畫面未納入帳戶層級目標，現在是否已納入待確認</td><td data-label="改成">設為主要動作、納入帳戶層級目標，價值給最高一階；先處理 Store visits「需要處理」警示</td><td data-label="說明">這三個動作是客人已查地址或聯繫</td></tr>
+<tr><td class="k" data-label="#">4</td><td data-label="項目（現況）">view_item／網頁瀏覽、PAGE_VIEW、conversion_event_page_view：現在是主要還是次要動作、有沒有納入帳戶目標，待確認（本週帳戶每次轉換價值中區 5.54 元、北區南區 6.04 元）</td><td data-label="改成">維持次要動作或固定小額；留在帳戶目標之外</td><td data-label="說明">瀏覽是觀察指標，訂單與到店才是出價目標</td></tr>
+<tr><td class="k" data-label="#">5</td><td data-label="項目（現況）">24 個各門市頁／介紹頁瀏覽轉換動作（部分價值 0、部分 1）</td><td data-label="改成">操作者先答用途；預設全部改次要動作、移出帳戶目標</td><td data-label="說明">要統計各店頁面次數，GA4 報表就有</td></tr>
+<tr><td class="k" data-label="#">6</td><td data-label="項目（現況）">門市頁動作價值不一致（桃園、雲林、嘉義為 0）</td><td data-label="改成">統一同一階價值</td><td data-label="說明">同類動作同一價值，系統判斷才一致</td></tr>
+</tbody>
+</table>
+<div class="note"><p><b>執行方式：</b>帳號由貴司操作者執行。本清單經李柏儀轉達；每一項改完記一行日期，並回報給我方。</p></div>
+<div class="note" data-status="now"><p><b>2026/12/07 現況：</b>第 1、2 項依 2026/11/30–2026/12/06 的廣告活動報表更新；第 3–6 項要等後台的轉換動作明細才能確認。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 Google 廣告檢視 ｜ 數據：Google Ads 廣告活動報表 2026/11/30–2026/12/06；後台截圖 2026-10-03 – 11-01</p><p>05</p></div>
+</div>
+</section>
+
+<section class="slide alt t2" id="g-verify">
+<div class="in sb">
+<div class="hd">
+<p class="eyebrow">待核對</p>
+<h2>請操作者在後台逐一確認這幾項</h2>
+</div>
+<ol class="steps">
+<li><b>01</b><span>兩個帳號轉換動作的明細（2026/11/30–2026/12/06）：每個動作的轉換次數與價值、是主要還是次要動作、是否納入帳戶層級目標。</span></li>
+<li><b>02</b><span>每個轉換動作的「每次轉換價值」設定值（固定值或使用不同價值），特別是 view_item 與各門市頁。</span></li>
+<li><b>03</b><span>6 支最高成效活動各自的活動層級轉換目標。</span></li>
+<li><b>04</b><span>中區「所有轉換」第一列被切掉的動作，以及是否有取得路線、來電點擊兩個動作。</span></li>
+<li><b>05</b><span>Store visits「需要處理」警示的內容。</span></li>
+</ol>
+<div class="endrow">
+<div><p class="big">Orderdan 簡單營銷</p><p class="small">orderdan-ai-marketing.com</p></div>
+<p class="small">後台檢視日期 2026-11-02・數據期間 2026-10-03 – 11-01；廣告活動報表 2026/11/30–2026/12/06</p>
+</div>
+<div class="note" data-status="now"><p><b>2026/12/07 現況：</b>五項都待後台確認。</p></div>
+<div class="ft"><p>Orderdan 簡單營銷 ｜ 我們是幸福床店 Google 廣告檢視 ｜ 數據：Google Ads 廣告活動報表 2026/11/30–2026/12/06；後台截圖 2026-10-03 – 11-01</p><p>06</p></div>
+</div>
+</section>
+
+</main>
+<footer class="pfoot">
+<p>本頁僅供我們是幸福床店與 Orderdan 簡單營銷雙方參考，已設定 noindex。</p>
+<p>更新日期 2026-12-07</p>
+<p>待解決問題分頁：Google 部分的截圖是 Google Ads 後台截圖三張（北區南區帳號，2026-10-03 – 11-01）。</p>
+</footer>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+var panes={proposal:document.getElementById('tab-proposal'),google:document.getElementById('tab-google')};
+function show(k){Object.keys(panes).forEach(function(p){panes[p].hidden=(p!==k);});tabs.forEach(function(b){var on=b.getAttribute('data-tab')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});}
+function route(){var h=(location.hash||'').replace('#','');var k=(h==='google'||h.indexOf('g-')===0)?'google':'proposal';show(k);var el=(h&&h!=='google'&&h!=='proposal')?document.getElementById(h):null;if(el){el.scrollIntoView();}else{window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0);});}}
+tabs.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-tab');if(history.replaceState){history.replaceState(null,'','#'+k);}show(k);window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0);});});});
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
